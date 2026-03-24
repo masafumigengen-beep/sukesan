@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon.png">
+    <title>スケさん</title>
+    <style>
+        body { margin: 0; background: #333; color: white; font-family: sans-serif; overflow: hidden; }
+        .container { display: flex; width: 300vw; height: 100vh; transition: transform 0.3s ease; }
+        .page { width: 100vw; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 2rem; }
+        #home { background: #f39c12; } /* 中央：ホーム */
+        #schedule { background: #2980b9; } /* 左：予定 */
+        #memo { background: #27ae60; } /* 右：メモ */
+        .icon-btn { width: 150px; cursor: pointer; border-radius: 50%; border: 5px solid white; }
+    </style>
+</head>
+<body>
+    <div class="container" id="main">
+        <div class="page" id="schedule">📅 本日の予定</div>
+        <div class="page" id="home">
+            <img src="icon.png" class="icon-btn" onclick="askInput()">
+            <div style="margin-top:20px;">スケさん</div>
+        </div>
+        <div class="page" id="memo">📝 メモ表示</div>
+    </div>
+
+    <script>
+        let currentPos = 1; // 0:予定, 1:ホーム, 2:メモ
+        const main = document.getElementById('main');
+        
+        // とりあえず初期位置をホーム（中央）に
+        main.style.transform = `translateX(-100vw)`;
+
+        function askInput() {
+            const val = prompt("予定を入力してな（例：13:00 会議）");
+            if(val) alert("Googleカレンダーに飛ばす予定やで（開発中）：" + val);
+        }
+
+        // スワイプの仕組みは後でガッツリ組むから、まずはここまで！
+    </script>
+</body>
+</html>
